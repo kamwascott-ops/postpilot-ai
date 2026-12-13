@@ -1,117 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1026">
-  <title>PostPilot AI — Assistant de contenu</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {theme:{extend:{colors:{navy:{950:'#0b1026',900:'#0f172a'},brand:{500:'#7c3aed',600:'#6d28d9'}}}}};
-  </script>
-  <style>body{font-family:Inter,system-ui,sans-serif}.hidden-view{display:none!important}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>PostPilot AI — Assistant réseaux sociaux</title>
+  <style>
+    :root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f4f6fb}
+    *{box-sizing:border-box}body{margin:0}header{background:#101b35;color:white;padding:22px 18px}
+    .wrap{max-width:850px;margin:auto}header h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#cbd5e1}
+    main{padding:28px 16px}.panel{background:white;border:1px solid #e3e8f1;border-radius:18px;padding:22px;box-shadow:0 8px 28px #15264a0b}
+    h2{margin:0 0 8px;font-size:22px}.muted{color:#64748b;line-height:1.5}
+    label{display:block;font-weight:650;margin:17px 0 7px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}
+    textarea{min-height:110px;resize:vertical}button{border:0;border-radius:10px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer}
+    .primary{background:#3157d5;color:white;width:100%;margin-top:18px}.secondary{background:#e9eefc;color:#203a92}
+    button:disabled{opacity:.6;cursor:wait}.result{white-space:pre-wrap;line-height:1.6;background:#f8faff;border:1px solid #dce5f7;padding:16px;border-radius:12px;margin-top:16px;min-height:60px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.status{margin-top:12px;color:#475569;font-size:14px}
+    footer{text-align:center;color:#64748b;padding:22px;font-size:13px}
+  </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-  <header class="bg-slate-950 text-white">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-      <a href="#" class="text-xl font-extrabold">PostPilot <span class="text-violet-400">AI</span></a>
-      <nav class="flex items-center gap-2 text-sm">
-        <a href="#features" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 sm:block">Fonctionnalités</a>
-        <button id="loginTop" class="rounded-lg border border-white/20 px-3 py-2">Connexion</button>
-        <button id="appTop" class="rounded-lg bg-violet-600 px-3 py-2 font-semibold">Ouvrir l'application</button>
-      </nav>
-    </div>
-  </header>
-
-  <main id="landing">
-    <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950 text-white">
-      <div class="mx-auto max-w-6xl px-4 py-20">
-        <p class="mb-4 inline-block rounded-full border border-violet-400/40 bg-violet-400/10 px-3 py-1 text-xs text-violet-200">Instagram · Facebook · TikTok · LinkedIn</p>
-        <h1 class="max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Des idées de contenu. Des publications. Plus rapidement.</h1>
-        <p class="mt-5 max-w-2xl text-lg text-slate-300">PostPilot AI vous aide à préparer des publications, légendes et hashtags pour vos réseaux sociaux.</p>
-        <button id="startBtn" class="mt-8 rounded-xl bg-violet-600 px-6 py-3 font-bold hover:bg-violet-500">Essayer la démo</button>
-        <p class="mt-3 text-xs text-slate-400">Démo locale : aucune connexion à une IA n'est encore activée.</p>
-      </div>
-    </section>
-    <section id="features" class="mx-auto max-w-6xl px-4 py-14">
-      <h2 class="text-3xl font-bold">Tout pour préparer vos contenus</h2>
-      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article class="rounded-2xl border bg-white p-6"><h3 class="font-bold">Publications sociales</h3><p class="mt-2 text-sm text-slate-600">Préparez des textes adaptés à plusieurs plateformes.</p></article>
-        <article class="rounded-2xl border bg-white p-6"><h3 class="font-bold">Légendes et hashtags</h3><p class="mt-2 text-sm text-slate-600">Ajoutez une accroche, un appel à l'action et des hashtags.</p></article>
-        <article class="rounded-2xl border bg-white p-6"><h3 class="font-bold">Bibliothèque</h3><p class="mt-2 text-sm text-slate-600">Retrouvez les textes enregistrés sur cet appareil.</p></article>
-      </div>
-    </section>
-  </main>
-
-  <main id="app" class="hidden-view mx-auto max-w-6xl px-4 py-8">
-    <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
-      <div><p class="text-sm font-semibold text-violet-700">ESPACE DE TRAVAIL</p><h1 class="text-3xl font-extrabold">Tableau de bord</h1><p class="mt-1 text-sm text-slate-500">Bienvenue sur votre espace PostPilot AI.</p></div>
-      <button id="homeBtn" class="rounded-lg border bg-white px-4 py-2 text-sm">Retour à l'accueil</button>
-    </div>
-    <div class="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
-      <section class="rounded-2xl border bg-white p-5 shadow-sm">
-        <h2 class="text-xl font-bold">Créer une publication</h2>
-        <p class="mt-1 text-sm text-slate-500">Cette version propose un aperçu de démonstration, sans appel à OpenAI.</p>
-        <form id="postForm" class="mt-5 space-y-4">
-          <div><label for="topic" class="mb-1 block text-sm font-semibold">Sujet ou activité</label><textarea id="topic" required rows="3" placeholder="Ex. Présenter ma boutique de vêtements..." class="w-full rounded-xl border p-3 outline-none focus:border-violet-500"></textarea></div>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div><label for="platform" class="mb-1 block text-sm font-semibold">Réseau social</label><select id="platform" class="w-full rounded-xl border bg-white p-3"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option></select></div>
-            <div><label for="tone" class="mb-1 block text-sm font-semibold">Ton</label><select id="tone" class="w-full rounded-xl border bg-white p-3"><option>Professionnel</option><option>Amical</option><option>Commercial</option><option>Éducatif</option><option>Humoristique</option></select></div>
-          </div>
-          <div><label for="language" class="mb-1 block text-sm font-semibold">Langue</label><select id="language" class="w-full rounded-xl border bg-white p-3"><option>Français</option><option>English</option><option>Español</option></select></div>
-          <button class="w-full rounded-xl bg-violet-600 px-5 py-3 font-bold text-white hover:bg-violet-700">Générer un aperçu</button>
-        </form>
-      </section>
-      <section class="rounded-2xl border bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between"><h2 class="text-xl font-bold">Ma bibliothèque</h2><span id="savedCount" class="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">0 texte</span></div>
-        <div id="library" class="mt-4 space-y-3"><p class="text-sm text-slate-500">Aucun texte enregistré pour le moment.</p></div>
-      </section>
-    </div>
-    <section id="resultCard" class="mt-6 hidden rounded-2xl border border-violet-200 bg-violet-50 p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-xl font-bold">Votre aperçu</h2><span id="resultPlatform" class="rounded-full bg-white px-3 py-1 text-xs font-semibold"></span></div>
-      <div id="resultText" class="mt-4 whitespace-pre-wrap text-sm leading-7"></div>
-      <div class="mt-5 flex flex-wrap gap-2"><button id="copyBtn" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Copier</button><button id="saveBtn" class="rounded-lg border border-violet-300 bg-white px-4 py-2 text-sm font-semibold">Enregistrer</button></div>
-    </section>
-  </main>
-
-  <footer class="border-t bg-white py-7 text-center text-xs text-slate-500">© <span id="year"></span> PostPilot AI · Version de démonstration</footer>
-
-  <script>
-    const $ = id => document.getElementById(id);
-    let currentText = '';
-    $('year').textContent = new Date().getFullYear();
-    function showApp(){ $('landing').classList.add('hidden-view'); $('app').classList.remove('hidden-view'); window.scrollTo(0,0); renderLibrary(); }
-    function showHome(){ $('app').classList.add('hidden-view'); $('landing').classList.remove('hidden-view'); window.scrollTo(0,0); }
-    $('startBtn').addEventListener('click',showApp);
-    $('appTop').addEventListener('click',showApp);
-    $('loginTop').addEventListener('click',()=>alert("La connexion sécurisée sera ajoutée avec Supabase dans une prochaine étape."));
-    $('homeBtn').addEventListener('click',showHome);
-
-    $('postForm').addEventListener('submit',e=>{
-      e.preventDefault();
-      const topic=$('topic').value.trim(), platform=$('platform').value, tone=$('tone').value, language=$('language').value;
-      currentText = `✨ ${topic}\n\nDécouvrez notre actualité et restez connectés ! Nous sommes heureux de vous partager cette information. ${tone === 'Commercial' ? 'Contactez-nous dès aujourd’hui pour en savoir plus.' : 'Dites-nous ce que vous en pensez en commentaire !'}\n\n#${topic.split(/\s+/).filter(Boolean).slice(0,2).join('').replace(/[^\p{L}\p{N}]/gu,'')} #Actualité #Communauté #${platform.replace(/[^A-Za-z]/g,'')}\n\n[Texte de démonstration — langue sélectionnée : ${language}]`;
-      $('resultText').textContent=currentText;
-      $('resultPlatform').textContent=platform;
-      $('resultCard').classList.remove('hidden');
-    });
-    $('copyBtn').addEventListener('click',async()=>{
-      try { await navigator.clipboard.writeText(currentText); alert('Texte copié !'); }
-      catch(e){ alert('Copie non disponible dans ce navigateur. Sélectionnez le texte pour le copier.'); }
-    });
-    $('saveBtn').addEventListener('click',()=>{
-      const posts=JSON.parse(localStorage.getItem('postpilot_posts')||'[]');
-      posts.unshift({text:currentText,date:new Date().toLocaleString('fr-FR')});
-      localStorage.setItem('postpilot_posts',JSON.stringify(posts.slice(0,30)));
-      renderLibrary(); alert('Publication enregistrée sur cet appareil.');
-    });
-    function renderLibrary(){
-      const posts=JSON.parse(localStorage.getItem('postpilot_posts')||'[]');
-      $('savedCount').textContent=`${posts.length} texte${posts.length>1?'s':''}`;
-      $('library').innerHTML=posts.length ? posts.map((p,i)=>`<article class="rounded-xl border p-3"><p class="line-clamp-3 whitespace-pre-wrap text-xs">${escapeHtml(p.text)}</p><p class="mt-2 text-xs text-slate-400">${escapeHtml(p.date)}</p><button data-delete="${i}" class="mt-2 text-xs font-semibold text-red-600">Supprimer</button></article>`).join('') : '<p class="text-sm text-slate-500">Aucun texte enregistré pour le moment.</p>';
-      document.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{const list=JSON.parse(localStorage.getItem('postpilot_posts')||'[]');list.splice(Number(btn.dataset.delete),1);localStorage.setItem('postpilot_posts',JSON.stringify(list));renderLibrary();}));
-    }
-    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  </script>
+<body>
+<header><div class="wrap"><h1>✦ PostPilot AI</h1><p>Prépare tes publications pour les réseaux sociaux.</p></div></header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Créer une publication</h2>
+    <p class="muted">Décris ton idée, choisis une plateforme et un ton. PostPilot AI préparera un brouillon que tu pourras modifier.</p>
+    <form id="form">
+      <label for="topic">Quel est le sujet de ta publication ?</label>
+      <textarea id="topic" maxlength="1000" required placeholder="Ex. Présenter une nouvelle collection de vêtements..."></textarea>
+      <label for="platform">Réseau social</label>
+      <select id="platform"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>TikTok</option><option>X</option></select>
+      <label for="tone">Ton souhaité</label>
+      <select id="tone"><option>Professionnel</option><option>Amical</option><option>Enthousiaste</option><option>Éducatif</option><option>Humoristique</option></select>
+      <label for="goal">Objectif</label>
+      <select id="goal"><option>Faire connaître mon activité</option><option>Présenter un produit ou service</option><option>Informer mon audience</option><option>Encourager les commentaires</option><option>Promouvoir un événement</option></select>
+      <button class="primary" id="generate" type="submit">Générer ma publication</button>
+    </form>
+    <div class="status" id="status" role="status"></div>
+    <div id="result" class="result" aria-live="polite">Ton brouillon apparaîtra ici.</div>
+    <div class="actions"><button class="secondary" id="copy" type="button">Copier le texte</button><button class="secondary" id="save" type="button">Enregistrer sur cet appareil</button></div>
+  </section>
+  <section class="panel" style="margin-top:18px">
+    <h2>Mes brouillons enregistrés</h2><p class="muted">Ils sont conservés dans le navigateur de cet appareil uniquement.</p>
+    <div id="drafts" class="muted">Aucun brouillon enregistré.</div>
+  </section>
+</main>
+<footer>PostPilot AI · Les textes générés sont des brouillons à relire avant publication.</footer>
+<script>
+const form=document.getElementById("form"), result=document.getElementById("result"), statusBox=document.getElementById("status"), generate=document.getElementById("generate");
+let currentText="";
+form.addEventListener("submit",async e=>{
+  e.preventDefault(); generate.disabled=true; statusBox.textContent="Génération en cours…";
+  result.textContent=""; currentText="";
+  try{
+    const response=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      topic:document.getElementById("topic").value.trim(),
+      platform:document.getElementById("platform").value,
+      tone:document.getElementById("tone").value,
+      goal:document.getElementById("goal").value
+    })});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"Une erreur est survenue.");
+    currentText=data.text||""; result.textContent=currentText; statusBox.textContent="Publication prête. Relis-la avant de la publier.";
+  }catch(err){statusBox.textContent=err.message;result.textContent="";}finally{generate.disabled=false;}
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  if(!currentText){statusBox.textContent="Génère d'abord une publication.";return;}
+  try{await navigator.clipboard.writeText(currentText);statusBox.textContent="Texte copié.";}catch(e){statusBox.textContent="La copie automatique n'est pas disponible sur ce navigateur.";}
+});
+function renderDrafts(){
+  const drafts=JSON.parse(localStorage.getItem("postpilot-drafts")||"[]"), box=document.getElementById("drafts");
+  box.replaceChildren();
+  if(!drafts.length){box.textContent="Aucun brouillon enregistré.";return;}
+  drafts.forEach((draft,i)=>{const p=document.createElement("p");p.textContent=(i+1)+". "+draft.slice(0,180);box.appendChild(p);});
+}
+document.getElementById("save").addEventListener("click",()=>{
+  if(!currentText){statusBox.textContent="Génère d'abord une publication.";return;}
+  const drafts=JSON.parse(localStorage.getItem("postpilot-drafts")||"[]");drafts.unshift(currentText);
+  localStorage.setItem("postpilot-drafts",JSON.stringify(drafts.slice(0,20)));renderDrafts();statusBox.textContent="Brouillon enregistré sur cet appareil.";
+});
+renderDrafts();
+</script>
 </body>
 </html>
